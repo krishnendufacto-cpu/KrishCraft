@@ -2,454 +2,401 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KrishCraft.minecraft</title>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-background:#050a12;
-color:white;
-font-family:Arial,sans-serif;
-min-height:100vh;
+ background:#050a12;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
 
 header{
-background:#080f1c;
-padding:16px;
-border-bottom:2px solid #55dfff;
-position:sticky;
-top:0;
-z-index:100;
-box-shadow:0 0 15px #00bfff55;
+ background:#080f1c;
+ padding:16px;
+ border-bottom:2px solid #55dfff;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 0 15px #00bfff55;
 }
 
 .logo{
-font-size:25px;
-font-weight:900;
-color:#72e5ff;
-text-shadow:0 0 15px #00bfff;
+ font-size:25px;
+ font-weight:900;
+ color:#72e5ff;
+ text-shadow:0 0 15px #00bfff;
 }
 
 nav{
-display:flex;
-gap:8px;
-margin-top:12px;
-flex-wrap:wrap;
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+ flex-wrap:wrap;
 }
 
 button{
-cursor:pointer;
-font-weight:bold;
+ cursor:pointer;
+ font-weight:bold;
 }
 
 nav button{
-background:#10243b;
-color:#a4eaff;
-border:1px solid #3484aa;
-padding:10px 14px;
-border-radius:8px;
+ background:#10243b;
+ color:#a4eaff;
+ border:1px solid #3484aa;
+ padding:10px 14px;
+ border-radius:8px;
 }
 
 nav button.green{
-background:#142d16;
-color:#91ff63;
-border-color:#49b92d;
+ background:#142d16;
+ color:#91ff63;
+ border-color:#49b92d;
 }
 
 .hero{
-min-height:340px;
-background-color:#101e30;
-background-image:
-linear-gradient(
-transparent 30%,
-#050a12 100%
-),
-url("background.png");
-background-size:cover;
-background-position:center;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:flex-end;
-text-align:center;
-padding:25px 15px;
+ min-height:340px;
+ background-color:#101e30;
+ background-image:
+ linear-gradient(transparent 30%,#050a12 100%),
+ url("background.png");
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-end;
+ text-align:center;
+ padding:25px 15px;
 }
 
 .hero h1{
-font-size:clamp(32px,8vw,65px);
-color:#8beaff;
-text-shadow:
-0 0 12px #00bfff,
-3px 3px 5px black;
+ font-size:clamp(32px,8vw,65px);
+ color:#8beaff;
+ text-shadow:0 0 12px #00bfff,3px 3px 5px black;
 }
 
-.hero p{
-color:#d2f5ff;
-margin-top:8px;
-font-size:17px;
-}
+.hero p{color:#d2f5ff;margin-top:8px;font-size:17px}
 
-main{
-max-width:1200px;
-margin:auto;
-padding:18px;
-}
+main{max-width:1200px;margin:auto;padding:18px}
 
-h2{
-color:#80e5ff;
-margin-bottom:18px;
-}
+h2{color:#80e5ff;margin-bottom:18px}
 
 .filters{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-margin-bottom:20px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:20px;
 }
 
 input,select{
-background:#101e30;
-color:white;
-border:1px solid #367b9b;
-border-radius:9px;
-padding:13px;
-font-size:15px;
-outline:none;
+ background:#101e30;
+ color:white;
+ border:1px solid #367b9b;
+ border-radius:9px;
+ padding:13px;
+ font-size:15px;
+ outline:none;
 }
 
-input{
-width:100%;
-}
-
+input{width:100%}
 input:focus,select:focus{
-border-color:#70e4ff;
-box-shadow:0 0 10px #00bfff55;
+ border-color:#70e4ff;
+ box-shadow:0 0 10px #00bfff55;
 }
 
-select{
-flex:1;
-min-width:120px;
-}
+select{flex:1;min-width:120px}
 
 #catalog{
-display:grid;
-grid-template-columns:
-repeat(auto-fit,minmax(145px,1fr));
-gap:15px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:15px;
 }
 
 .card{
-background:#0d1929;
-border:1px solid #285573;
-border-radius:13px;
-overflow:hidden;
-transition:0.3s;
+ background:#0d1929;
+ border:1px solid #285573;
+ border-radius:13px;
+ overflow:hidden;
+ transition:.3s;
 }
 
 .card:hover{
-border-color:#5fe1ff;
-box-shadow:0 0 18px #00bfff44;
-transform:translateY(-3px);
+ border-color:#5fe1ff;
+ box-shadow:0 0 18px #00bfff44;
+ transform:translateY(-3px);
 }
 
 .card-top{
-height:115px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:52px;
-background:linear-gradient(
-135deg,#102c44,#174b63
-);
+ height:115px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:52px;
+ background:linear-gradient(135deg,#102c44,#174b63);
 }
 
-.card-body{
-padding:14px;
-}
-
-.card h3{
-color:#a0edff;
-margin-bottom:8px;
-}
-
-.card p{
-font-size:13px;
-color:#bdcddd;
-margin-bottom:12px;
-}
+.card-body{padding:14px}
+.card h3{color:#a0edff;margin-bottom:8px}
+.card p{font-size:13px;color:#bdcddd;margin-bottom:12px;line-height:1.5}
 
 .tag{
-display:inline-block;
-background:#17334a;
-color:#8beaff;
-padding:5px 8px;
-border-radius:5px;
-font-size:11px;
-margin-bottom:10px;
+ display:inline-block;
+ background:#17334a;
+ color:#8beaff;
+ padding:5px 8px;
+ border-radius:5px;
+ font-size:11px;
+ margin-bottom:10px;
 }
 
 .download{
-display:block;
-text-align:center;
-background:#78f33b;
-color:#102000;
-font-weight:bold;
-padding:11px;
-border-radius:8px;
-text-decoration:none;
+ display:block;
+ text-align:center;
+ background:#78f33b;
+ color:#102000;
+ font-weight:bold;
+ padding:11px;
+ border-radius:8px;
+ text-decoration:none;
+}
+
+.download:hover{background:#a0ff70}
+
+#empty{
+ color:#bdcddd;
+ text-align:center;
+ padding:25px;
 }
 
 footer{
-text-align:center;
-padding:25px;
-margin-top:30px;
-border-top:1px solid #285573;
-color:#8dc5dc;
+ text-align:center;
+ padding:25px;
+ margin-top:30px;
+ border-top:1px solid #285573;
+ color:#8dc5dc;
 }
-
-#empty{
-color:#bdcddd;
-text-align:center;
-padding:25px;
-}
-
 </style>
 </head>
 
 <body>
 
 <header>
+ <div class="logo">⛏ KrishCraft.minecraft</div>
 
-<div class="logo">
-⛏ KrishCraft.minecraft
-</div>
-
-<nav>
-<button onclick="filterType('All')">
-🏠 Home
-</button>
-
-<button class="green"
-onclick="filterType('Mod')">
-Mods
-</button>
-
-<button class="green"
-onclick="filterType('Add-on')">
-Add-ons
-</button>
-
-<button class="green"
-onclick="filterType('Texture')">
-Textures
-</button>
-</nav>
-
+ <nav>
+  <button onclick="filterType('All')">🏠 Home</button>
+  <button class="green" onclick="filterType('Create')">⚙ Create Mod</button>
+  <button class="green" onclick="filterType('Other Mods')">Mods</button>
+  <button class="green" onclick="filterType('Add-on')">Add-ons</button>
+  <button class="green" onclick="filterType('Shader')">Shaders</button>
+  <button class="green" onclick="filterType('Texture')">Textures</button>
+ </nav>
 </header>
 
 <section class="hero">
-<h1>KrishCraft</h1>
-<p>Minecraft Mods & Add-ons</p>
+ <h1>KrishCraft</h1>
+ <p>Minecraft Mods, Add-ons & More!</p>
 </section>
 
 <main id="mods">
 
-<h2>🎮 Explore Downloads</h2>
+ <h2>🔥 Latest Updates</h2>
 
-<div class="filters">
+ <div class="filters">
+  <input id="search" placeholder="🔍 Search Mods..." oninput="render()">
 
-<input id="search"
-placeholder="🔍 Search Mods..."
-oninput="render()">
+  <select id="edition" onchange="render()">
+   <option value="All">All Editions</option>
+   <option value="Java">Java Edition</option>
+   <option value="Bedrock">Bedrock Edition</option>
+  </select>
 
-<select id="edition"
-onchange="render()">
+  <select id="category" onchange="render()">
+   <option value="All">All Categories</option>
+   <option value="Create">Create Mod</option>
+   <option value="Other Mods">Other Mods</option>
+   <option value="Add-on">Add-ons</option>
+   <option value="Shader">Shaders</option>
+   <option value="Texture">Textures</option>
+  </select>
 
-<option value="All">All Editions</option>
-<option value="Java">Java Edition</option>
-<option value="Bedrock">Bedrock Edition</option>
+  <select id="version" onchange="render()">
+   <option value="All">All Versions</option>
+   <option value="1.21">1.21</option>
+   <option value="1.20">1.20</option>
+   <option value="1.19">1.19</option>
+   <option value="1.18">1.18</option>
+   <option value="1.16">1.16</option>
+  </select>
+ </div>
 
-</select>
+ <div id="catalog"></div>
 
-<select id="version"
-onchange="render()">
-
-<option value="All">All Versions</option>
-<option value="1.21">1.21</option>
-<option value="1.20">1.20</option>
-<option value="1.19">1.19</option>
-<option value="1.18">1.18</option>
-<option value="1.16">1.16</option>
-
-</select>
-
-</div>
-
-<div id="catalog"></div>
-
-<p id="empty" hidden>
-No results found.
-</p>
-
+ <p id="empty" hidden>No results found.</p>
 </main>
 
 <footer>
-© KrishCraft.minecraft
-<br>
-Minecraft Community Website
+ © KrishCraft.minecraft
+ <br>
+ Minecraft Community Website
 </footer>
 
 <script>
 
+// ==================================
+// ADD YOUR NEW MODS HERE
+// ==================================
+
 const mods=[
 
-{
-name:"Sodium",
-type:"Mod",
-edition:"Java",
-versions:["1.21","1.20","1.19"],
-icon:"⚡",
-url:"https://modrinth.com/mod/sodium"
-},
+ {
+  name:"Create Mod",
+  type:"Create",
+  edition:"Java",
+  versions:["1.21","1.20"],
+  icon:"⚙️",
+  description:"Build amazing machines and factories.",
+  file:"mods/create.jar",
+  date:"2026-12-22"
+ },
 
-{
-name:"Iris Shaders",
-type:"Mod",
-edition:"Java",
-versions:["1.21","1.20","1.19"],
-icon:"🌈",
-url:"https://modrinth.com/mod/iris"
-},
+ {
+  name:"Sodium",
+  type:"Other Mods",
+  edition:"Java",
+  versions:["1.21","1.20","1.19"],
+  icon:"⚡",
+  description:"Improve Minecraft performance.",
+  file:"mods/sodium.jar",
+  date:"2026-12-22"
+ },
 
-{
-name:"JourneyMap",
-type:"Mod",
-edition:"Java",
-versions:["1.21","1.20","1.19","1.18","1.16"],
-icon:"🗺️",
-url:"https://modrinth.com/mod/journeymap"
-},
+ {
+  name:"Iris Shaders",
+  type:"Shader",
+  edition:"Java",
+  versions:["1.21","1.20","1.19"],
+  icon:"🌈",
+  description:"Beautiful shaders for Minecraft.",
+  file:"mods/iris.jar",
+  date:"2026-12-22"
+ },
 
-{
-name:"JEI",
-type:"Mod",
-edition:"Java",
-versions:["1.21","1.20","1.19","1.18","1.16"],
-icon:"📦",
-url:"https://modrinth.com/mod/jei"
-},
+ {
+  name:"JourneyMap",
+  type:"Other Mods",
+  edition:"Java",
+  versions:["1.21","1.20","1.19","1.18"],
+  icon:"🗺️",
+  description:"Explore the world with a map.",
+  file:"mods/journeymap.jar",
+  date:"2026-12-22"
+ },
 
-{
-name:"Bedrock Add-ons",
-type:"Add-on",
-edition:"Bedrock",
-versions:["1.21"],
-icon:"🧩",
-url:"https://www.minecraft.net/en-us/marketplace"
-},
+ {
+  name:"JEI",
+  type:"Other Mods",
+  edition:"Java",
+  versions:["1.21","1.20","1.19","1.18"],
+  icon:"📦",
+  description:"See recipes and items in Minecraft.",
+  file:"mods/jei.jar",
+  date:"2026-12-22"
+ },
 
-{
-name:"Texture Packs",
-type:"Texture",
-edition:"Bedrock",
-versions:["1.21"],
-icon:"🎨",
-url:"https://www.minecraft.net/en-us/marketplace"
-}
+ {
+  name:"Bedrock Add-on",
+  type:"Add-on",
+  edition:"Bedrock",
+  versions:["1.21"],
+  icon:"🧩",
+  description:"A new Bedrock add-on.",
+  file:"mods/bedrock-addon.mcaddon",
+  date:"2026-12-22"
+ },
+
+ {
+  name:"Bedrock Texture Pack",
+  type:"Texture",
+  edition:"Bedrock",
+  versions:["1.21"],
+  icon:"🎨",
+  description:"A new Minecraft texture pack.",
+  file:"mods/texture.mcpack",
+  date:"2026-12-22"
+ }
 
 ];
+
+// ==================================
+// WEBSITE FUNCTIONS
+// ==================================
 
 let currentType="All";
 
 function filterType(type){
+ currentType=type;
+ document.getElementById("search").value="";
+ document.getElementById("edition").value="All";
+ document.getElementById("category").value="All";
+ document.getElementById("version").value="All";
+ render();
 
-currentType=type;
-
-document.getElementById("search").value="";
-document.getElementById("edition").value="All";
-document.getElementById("version").value="All";
-
-render();
-
-document.getElementById("mods")
-.scrollIntoView({behavior:"smooth"});
-
+ document.getElementById("mods").scrollIntoView({
+  behavior:"smooth"
+ });
 }
 
 function render(){
 
-const search=document
-.getElementById("search")
-.value.toLowerCase();
+ const search=document.getElementById("search").value.toLowerCase();
+ const edition=document.getElementById("edition").value;
+ const category=document.getElementById("category").value;
+ const version=document.getElementById("version").value;
 
-const edition=document
-.getElementById("edition").value;
+ const results=mods
+ .filter(m=>
+  m.name.toLowerCase().includes(search) &&
+  (currentType==="All" || m.type===currentType) &&
+  (edition==="All" || m.edition===edition) &&
+  (category==="All" || m.type===category) &&
+  (version==="All" || m.versions.includes(version))
+ )
+ .sort((a,b)=>b.date.localeCompare(a.date));
 
-const version=document
-.getElementById("version").value;
+ document.getElementById("catalog").innerHTML=results.map(m=>`
 
-const results=mods.filter(m=>
+  <article class="card">
 
-m.name.toLowerCase().includes(search)
+   <div class="card-top">${m.icon}</div>
 
-&& (currentType==="All"
-|| m.type===currentType)
+   <div class="card-body">
 
-&& (edition==="All"
-|| m.edition===edition)
+    <span class="tag">${m.edition} • ${m.type}</span>
 
-&& (version==="All"
-|| m.versions.includes(version))
+    <h3>${m.name}</h3>
 
-);
+    <p>${m.description}</p>
 
-document.getElementById("catalog")
-.innerHTML=results.map(m=>`
+    <p>Version: ${m.versions.join(", ")}</p>
 
-<article class="card">
+    <a class="download"
+       href="${m.file}"
+       download>
+       ⬇ Download
+    </a>
 
-<div class="card-top">
-${m.icon}
-</div>
+   </div>
+  </article>
 
-<div class="card-body">
+ `).join("");
 
-<span class="tag">
-${m.edition} • ${m.type}
-</span>
-
-<h3>${m.name}</h3>
-
-<p>
-Version: ${m.versions.join(", ")}
-</p>
-
-<a class="download"
-href="${m.url}"
-target="_blank"
-rel="noopener">
-
-⬇ View Download
-
-</a>
-
-</div>
-
-</article>
-
-`).join("");
-
-document.getElementById("empty")
-.hidden=results.length!==0;
-
+ document.getElementById("empty").hidden=results.length!==0;
 }
 
 render();
